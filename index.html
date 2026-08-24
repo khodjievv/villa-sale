@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aureum Estates — Private Villas, Dubai</title>
+<meta name="description" content="A private collection of villas across Dubai's most guarded addresses.">
+<meta name="theme-color" content="#0a0c12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aureum Estates — Private Villas, Dubai">
+<meta property="og:description" content="A small collection of villas across Dubai's most guarded addresses.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aureum Estates — Private Villas, Dubai">
+<meta name="twitter:description" content="A small collection of villas across Dubai's most guarded addresses.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0c12'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%23eae5d9' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+
+<svg class="filters" aria-hidden="true">
+  <filter id="glass-distortion" x="-40%" y="-40%" width="180%" height="180%" colorInterpolationFilters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2" result="blurred"/>
+    <feDisplacementMap in="SourceGraphic" in2="blurred" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="glass-distortion-soft" x="-40%" y="-40%" width="180%" height="180%" colorInterpolationFilters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="3" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="3" result="blurred"/>
+    <feDisplacementMap in="SourceGraphic" in2="blurred" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="app-frame">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#" class="logo" aria-label="Aureum Estates Home">AUREUM <span>ESTATES</span></a>
+
+    <nav class="nav-pill glass" aria-label="Main Navigation">
+      <div class="shimmer" aria-hidden="true"></div>
+      <a href="#collection">Villas</a>
+      <a href="#community">Community Listings</a>
+      <a href="#locations">Locations</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-cta-group">
+      <div class="currency-toggle" id="currencyToggleDesktop" role="radiogroup" aria-label="Currency Selector">
+        <button type="button" data-currency="AED" class="active" role="radio" aria-checked="true">AED</button>
+        <button type="button" data-currency="USD" role="radio" aria-checked="false">USD</button>
+      </div>
+      <button type="button" class="nav-icon-btn publish-fab" id="publishBtn" aria-label="List your villa" title="List Your Villa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button type="button" class="nav-icon-btn" id="accountBtn" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="badge hidden" id="adminDot" title="Admin"></span>
+      </button>
+      <button type="button" class="nav-icon-btn" id="savedBtn" aria-label="Saved estates" title="Saved Estates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+        <span class="badge hidden" id="savedBadge">0</span>
+      </button>
+      <button type="button" class="liquid-btn solid sm" id="vipHeaderBtn">Schedule VIP Viewing</button>
+    </div>
+    <button type="button" class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="menu-scrim" id="menuScrim"></div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+    <a href="#collection">Villas</a>
+    <a href="#community">Community Listings</a>
+    <a href="#locations">Locations</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <div class="currency-toggle" id="currencyToggleMobile" style="margin-top:18px;" role="radiogroup" aria-label="Currency Selector Mobile">
+      <button type="button" data-currency="AED" class="active" role="radio" aria-checked="true">AED</button>
+      <button type="button" data-currency="USD" role="radio" aria-checked="false">USD</button>
+    </div>
+    <button type="button" id="savedLinkMobile" class="liquid-btn" style="margin-top:14px; justify-content:center; width:100%;">Saved Estates (<span id="savedCountMobile">0</span>)</button>
+    <button type="button" class="liquid-btn" id="accountMobileBtn" style="margin-top:12px; justify-content:center; width:100%;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span id="accountMobileLabel">Sign In</span>
+    </button>
+    <button type="button" class="liquid-btn" id="publishMobileBtn" style="margin-top:12px; justify-content:center; width:100%;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      List Your Villa
+    </button>
+    <button type="button" class="liquid-btn solid" id="vipMobileBtn" style="margin-top:12px; width:100%;">Schedule VIP Viewing</button>
+  </nav>
+
+  <!-- ---------- HERO SECTION ---------- -->
+  <section class="hero" id="heroSection">
+    <div class="hero-media" id="heroMedia">
+      <video id="heroBgVideo" class="hero-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+        <source src="burj.webm" type="video/webm">
+        <source src="burj-enhanced.mp4" type="video/mp4">
+        <source src="burj - Copy.mp4" type="video/mp4">
+      </video>
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <div class="eyebrow">Private Villas · Dubai</div>
+        <h1>Above the clouds,<br><em>quietly</em> held.</h1>
+        <p>A small collection of villas across Dubai's most guarded addresses. Nine held, six remain, none listed anywhere else.</p>
+        <div class="hero-actions">
+          <a href="#collection" class="liquid-btn solid">View the Collection</a>
+          <button type="button" class="liquid-btn" id="vipHeroBtn">Book a Private Viewing</button>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="bento-card glass">
+          <div class="shimmer" aria-hidden="true"></div>
+          <span class="tag">Palm Jumeirah</span>
+          <div><div class="loc">Beach frontage, 7 bed</div><div class="price" data-bento-price="48000000">AED 48,000,000</div></div>
+        </div>
+        <div class="bento-card glass">
+          <div class="shimmer" aria-hidden="true"></div>
+          <span class="tag">Emirates Hills</span>
+          <div><div class="loc">Golf course, 6 bed</div><div class="price" data-bento-price="62000000">AED 62,000,000</div></div>
+        </div>
+        <div class="bento-card glass span-2">
+          <div class="shimmer" aria-hidden="true"></div>
+          <span class="tag">Al Barari</span>
+          <div><div class="loc">Botanical grounds, private pool, 8 bed</div><div class="price" data-bento-price="71000000">AED 71,000,000</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ---------- FILTER BAR ---------- -->
+  <div class="filter-wrap">
+    <div class="filter-bar glass reveal">
+      <div class="shimmer" aria-hidden="true"></div>
+      <div class="filter-group">
+        <label id="locationFilterLabel" for="locationSelectBtn">Location</label>
+        <div class="custom-select" id="locationSelect">
+          <button type="button" class="custom-select-btn" id="locationSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="locationFilterLabel locationSelectLabel">
+            <span id="locationSelectLabel">All Locations</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="custom-select-list" id="locationSelectList" role="listbox" aria-labelledby="locationFilterLabel">
+            <div class="custom-select-option active" data-value="all" role="option" aria-selected="true" tabindex="0">All Locations</div>
+            <div class="custom-select-option" data-value="Palm Jumeirah" role="option" aria-selected="false" tabindex="0">Palm Jumeirah</div>
+            <div class="custom-select-option" data-value="Al Barari" role="option" aria-selected="false" tabindex="0">Al Barari</div>
+            <div class="custom-select-option" data-value="Emirates Hills" role="option" aria-selected="false" tabindex="0">Emirates Hills</div>
+            <div class="custom-select-option" data-value="Downtown Dubai" role="option" aria-selected="false" tabindex="0">Downtown Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label id="bedFilterLabel">Bedrooms</label>
+        <div class="bed-pills" id="bedPills" role="radiogroup" aria-labelledby="bedFilterLabel">
+          <button type="button" class="bed-pill active" data-beds="0" role="radio" aria-checked="true">Any</button>
+          <button type="button" class="bed-pill" data-beds="3" role="radio" aria-checked="false">3+</button>
+          <button type="button" class="bed-pill" data-beds="4" role="radio" aria-checked="false">4+</button>
+          <button type="button" class="bed-pill" data-beds="5" role="radio" aria-checked="false">5+</button>
+          <button type="button" class="bed-pill" data-beds="6" role="radio" aria-checked="false">6+</button>
+          <button type="button" class="bed-pill" data-beds="7" role="radio" aria-checked="false">7+</button>
+          <button type="button" class="bed-pill" data-beds="8" role="radio" aria-checked="false">8+</button>
+        </div>
+      </div>
+      <div class="filter-group price-slider-group">
+        <label for="priceSlider">Max Price <span class="price-readout" id="priceReadout">AED 100,000,000</span></label>
+        <input type="range" id="priceSlider" min="20000000" max="100000000" step="1000000" value="100000000" aria-label="Max Price Slider">
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <span class="filter-results" id="filterResults" aria-live="polite">6 villas shown</span>
+        <button type="button" class="filter-reset" id="filterReset">Reset filters</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="collection">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Collection</div>
+        <h2>Six villas. Each held for one buyer at a time.</h2>
+      </div>
+      <p class="liquid-glass-note">Every villa below is shown by private appointment only. Interiors are not photographed for public listing, in keeping with our owners' wishes.</p>
+    </div>
+
+    <div class="collection-grid" id="collectionGrid"></div>
+  </section>
+
+  <section id="community">
+    <div class="community-head-row reveal">
+      <div>
+        <div class="eyebrow">Community Listings</div>
+        <h2>Owners selling directly, listed by the community.</h2>
+        <p style="margin-top:14px; color:var(--text-secondary); font-size:14.5px; max-width:560px;">Anyone can publish a villa free for 5 days — it appears right in the collection above, alongside our curated estates. These listings are moderated for community safety.</p>
+      </div>
+      <button type="button" class="liquid-btn solid" id="communityPublishBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        List Your Villa — Free
+      </button>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Built For How You Live</div>
+        <h2>What comes with every villa in the collection.</h2>
+      </div>
+      <p>These are the standards we hold every owner to, regardless of address or price.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card glass reveal">
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h4>Dedicated Private Agent</h4>
+        <p>One person carries your search from the first viewing to the day you hold the keys. They answer their own phone.</p>
+      </div>
+      <div class="feature-card glass reveal">
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <h4>Golden Visa Concierge</h4>
+        <p>Every villa above AED 2M qualifies for the ten year visa. We file the paperwork alongside the purchase.</p>
+      </div>
+      <div class="feature-card glass reveal">
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h4>Staff Quarters Included</h4>
+        <p>Housekeeping and driver quarters built in as standard, not an add-on request after the fact.</p>
+      </div>
+      <div class="feature-card glass reveal">
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+        <h4>Smart Home Protocol</h4>
+        <p>Climate, security, and lighting configured and tested before you arrive, controlled from a single app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Market Insights</div>
+        <h2>Why Dubai keeps outperforming.</h2>
+      </div>
+      <p>Figures drawn from Dubai Land Department transaction data across the villa segment.</p>
+    </div>
+    <div class="insights-grid">
+      <div class="insight-tile reveal">
+        <div class="stat">+<span class="counter" data-target="14">0</span>%</div>
+        <div class="stat-label">YoY price appreciation, prime villa segment</div>
+      </div>
+      <div class="insight-tile reveal">
+        <div class="stat"><span class="counter" data-target="0">0</span>%</div>
+        <div class="stat-label">Personal income &amp; capital gains tax, every owner</div>
+      </div>
+      <div class="insight-tile reveal">
+        <div class="stat"><span class="counter" data-target="5.8" data-decimals="1">0</span>%</div>
+        <div class="stat-label">Average gross rental yield, villa segment</div>
+      </div>
+      <div class="insight-tile reveal">
+        <div class="stat"><span class="counter" data-target="10">0</span>yr</div>
+        <div class="stat-label">Renewable Golden Visa on qualifying purchases</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="locations">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Locations</div>
+        <h2>Four addresses. No two alike.</h2>
+      </div>
+      <p>Each community holds a different pace. We ask what your mornings look like before we ask your budget.</p>
+    </div>
+
+    <div class="locations-layout">
+      <div class="locations-row">
+        <div class="loc-card reveal">
+          <h4>Palm Jumeirah</h4>
+          <p>Beach frontage, private berths, a fifteen minute drive from Downtown. Best for owners who want the sea at the door.</p>
+          <span class="coord">25.1124° N, 55.1390° E</span>
+        </div>
+        <div class="loc-card reveal">
+          <h4>Emirates Hills</h4>
+          <p>Gated, wooded, built around the Montgomerie golf course. Best for owners who want distance from the city.</p>
+          <span class="coord">25.0715° N, 55.1685° E</span>
+        </div>
+        <div class="loc-card reveal">
+          <h4>Al Barari</h4>
+          <p>The most planted community in Dubai, seventy percent green space by design. Best for owners who garden.</p>
+          <span class="coord">25.0629° N, 55.2864° E</span>
+        </div>
+        <div class="loc-card reveal">
+          <h4>Downtown Dubai</h4>
+          <p>Burj Khalifa on the doorstep, the fastest resale liquidity in the city. Best for owners who want the skyline itself.</p>
+          <span class="coord">25.1972° N, 55.2744° E</span>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe title="Map of Prime Dubai Villa Locations" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Palm+Jumeirah,Dubai&output=embed"></iframe>
+        <div class="map-label">Prime Dubai enclaves</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Investment Tools</div>
+        <h2>Mortgage &amp; rental yield calculator.</h2>
+      </div>
+      <p>A working estimate for financing and expected returns. Not a formal offer of finance.</p>
+    </div>
+
+    <div class="calc-panel glass reveal">
+      <div class="shimmer" aria-hidden="true"></div>
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label for="calcPrice">Purchase Price <span class="val" id="calcPriceVal">AED 40,000,000</span></label>
+          <input type="range" id="calcPrice" min="5000000" max="150000000" step="500000" value="40000000" aria-label="Purchase Price">
+        </div>
+        <div class="calc-field">
+          <label for="calcDown">Down Payment <span class="val" id="calcDownVal">25%</span></label>
+          <input type="range" id="calcDown" min="10" max="80" step="5" value="25" aria-label="Down Payment Percentage">
+        </div>
+        <div class="calc-field">
+          <label for="calcRate">Interest Rate <span class="val" id="calcRateVal">4.5%</span></label>
+          <input type="range" id="calcRate" min="2" max="8" step="0.1" value="4.5" aria-label="Interest Rate Percentage">
+        </div>
+        <div class="calc-field">
+          <label for="calcTenure">Loan Tenure <span class="val" id="calcTenureVal">20 years</span></label>
+          <input type="range" id="calcTenure" min="5" max="25" step="1" value="20" aria-label="Loan Tenure in Years">
+        </div>
+      </div>
+      <div class="calc-outputs">
+        <div class="calc-output-tile">
+          <div class="label">Estimated Monthly Payment</div>
+          <div class="value gold" id="calcMonthly">AED 0</div>
+          <div class="sub" id="calcLoanNote">Loan amount AED 0 over 0 years</div>
+        </div>
+        <div class="calc-output-tile">
+          <div class="label">Estimated Annual Rental Income</div>
+          <div class="value" id="calcRental">AED 0</div>
+          <div class="sub">Based on a 5.8% average gross yield for this segment</div>
+        </div>
+        <div class="calc-output-tile">
+          <div class="label">Net Yield vs. Financing Cost</div>
+          <div class="value" id="calcRoi">0%</div>
+          <div class="sub">Annual rent as a share of purchase price</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">From Recent Owners</div>
+        <h2>What people say once they've moved in.</h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <div class="quote-card reveal">
+        <p class="q">We viewed nine villas with three other agencies before this one. Aureum was the only call that came back within a day.</p>
+        <div class="who">R. Al Mansouri — Villa Marejada, Palm Jumeirah</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="q">The Golden Visa paperwork was the part I dreaded most. It was done before we'd finished furnishing the house.</p>
+        <div class="who">D. Whitfield — Villa Meridian, Palm Jumeirah</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="q">No pressure at any point. They told us plainly when a villa wasn't right for our family and pointed us to one that was.</p>
+        <div class="who">S. Okafor — Villa Verdant, Al Barari</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Before You Ask</div>
+        <h2>Common questions from buyers new to Dubai.</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button type="button" class="faq-q" aria-expanded="true"><span>Can a foreigner own a villa in Dubai outright?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">Yes, in designated freehold areas, which cover every villa in this collection. You hold full title, and you can sell, lease, or pass it on exactly as you would anywhere else.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Does buying a villa qualify me for the Golden Visa?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">Properties above AED 2 million qualify the owner for a ten year renewable visa. We file the application alongside the purchase, so it moves in parallel rather than after.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Is a payment plan available, or is it cash only?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">Most villas in the collection are resale, so payment is typically in full at transfer. Where a villa is still under construction, we lay out the developer's plan clearly before you commit to anything.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>How long from offer to holding the keys?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a">For a resale villa, transfer through the Dubai Land Department usually takes two to four weeks once terms are agreed. New builds follow the developer's own handover date, which we confirm before you sign anything.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-copy reveal">
+        <div class="eyebrow">Book a Viewing</div>
+        <h2>Tell us what your next villa needs to do.</h2>
+        <p>A short form, read by a person the same day. No mailing list, no follow up calls unless you ask for one.</p>
+        <div class="contact-detail">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Office</strong> — Gate Village 7, DIFC, Dubai, UAE</span></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v2a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 3.18 2 2 0 014.1 1h2a2 2 0 012 1.72c.12.9.32 1.78.6 2.63a2 2 0 01-.45 2.11L7.1 8.6a16 16 0 006 6l1.14-1.15a2 2 0 012.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0122 16.92z"/></svg><span><strong>Direct line</strong> — +971 4 000 0000</span></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span><strong>Hours</strong> — Sun–Thu, 9:00–19:00 GST</span></div>
+        </div>
+      </div>
+
+      <div style="position:relative;" class="reveal">
+        <div class="booking-panel glass">
+          <div class="shimmer" aria-hidden="true"></div>
+          <form class="viewing-form" id="viewingForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" id="name" required placeholder="Your name" autocomplete="name">
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                  <input type="email" id="email" required placeholder="you@email.com" autocomplete="email">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v2a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 3.18 2 2 0 014.1 1h2a2 2 0 012 1.72c.12.9.32 1.78.6 2.63a2 2 0 01-.45 2.11L7.1 8.6a16 16 0 006 6l1.14-1.15a2 2 0 012.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0122 16.92z"/></svg>
+                <input type="tel" id="phone" placeholder="+971 ..." autocomplete="tel">
+              </div>
+            </div>
+            <div class="field">
+              <label id="budgetRangeLabel">Budget range</label>
+              <div class="budget-pills" id="budgetPills" role="radiogroup" aria-labelledby="budgetRangeLabel">
+                <button type="button" class="budget-pill active" data-value="20-40" role="radio" aria-checked="true">AED 20M–40M</button>
+                <button type="button" class="budget-pill" data-value="40-60" role="radio" aria-checked="false">AED 40M–60M</button>
+                <button type="button" class="budget-pill" data-value="60-90" role="radio" aria-checked="false">AED 60M–90M</button>
+                <button type="button" class="budget-pill" data-value="90+" role="radio" aria-checked="false">AED 90M+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">What matters most to you</label>
+              <textarea id="message" placeholder="Beach frontage, schools nearby, move-in timeline..."></textarea>
+            </div>
+            <button type="submit" class="liquid-btn solid submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Request a Viewing
+            </button>
+            <p class="form-note">Your private request is handled with strict confidentiality by our DIFC advisory team.</p>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>Received.</h4>
+            <p>Someone from Aureum Estates will call within one business day to arrange a private viewing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="logo">AUREUM <span>ESTATES</span></div>
+      <div>Private villas, Dubai.</div>
+    </div>
+    <div class="foot-links">
+      <a href="#collection">Villas</a>
+      <a href="#locations">Locations</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="disclosure">Aureum Estates private villa collection and community marketplace. All properties subject to verification and Dubai Land Department transfer regulations. © 2026.</div>
+  </footer>
+
+</div>
+
+<!-- ================= PROPERTY MODAL ================= -->
+<div class="modal-overlay" id="propertyModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pmName">
+  <div class="modal-box" id="propertyModalBox">
+    <button type="button" class="modal-close" id="propertyModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="pm-hero" id="pmHero">
+      <div class="pm-hero-content">
+        <div class="loc" id="pmLoc">Location</div>
+        <h3 id="pmName">Villa Name</h3>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-tabs" role="tablist" aria-label="Property Sections">
+        <button type="button" class="pm-tab active" data-tab="overview" role="tab" aria-selected="true" aria-controls="pmPanelOverview" id="pmTabOverview">Overview &amp; Specs</button>
+        <button type="button" class="pm-tab" data-tab="gallery" role="tab" aria-selected="false" aria-controls="pmPanelGallery" id="pmTabGallery">Room Gallery</button>
+        <button type="button" class="pm-tab" data-tab="floorplan" role="tab" aria-selected="false" aria-controls="pmPanelFloorplan" id="pmTabFloorplan">Floor Plan / 360°</button>
+      </div>
+
+      <div class="pm-panel active" data-panel="overview" id="pmPanelOverview" role="tabpanel" aria-labelledby="pmTabOverview">
+        <div class="pm-price-row">
+          <div class="pm-price" id="pmPrice">AED 0</div>
+          <div class="pm-cta-row">
+            <a class="liquid-btn solid sm" id="pmCallBtn" href="tel:+97140000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v2a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 3.18 2 2 0 014.1 1h2a2 2 0 012 1.72c.12.9.32 1.78.6 2.63a2 2 0 01-.45 2.11L7.1 8.6a16 16 0 006 6l1.14-1.15a2 2 0 012.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0122 16.92z"/></svg>Call Concierge</a>
+            <button type="button" class="liquid-btn sm" id="pmVipBtn">Schedule VIP Viewing</button>
+          </div>
+        </div>
+        <div class="pm-facts" id="pmFacts"></div>
+        <p class="pm-desc" id="pmDesc"></p>
+      </div>
+
+      <div class="pm-panel" data-panel="gallery" id="pmPanelGallery" role="tabpanel" aria-labelledby="pmTabGallery">
+        <div class="gallery-grid" id="pmGallery"></div>
+      </div>
+
+      <div class="pm-panel" data-panel="floorplan" id="pmPanelFloorplan" role="tabpanel" aria-labelledby="pmTabFloorplan">
+        <div class="floorplan-toggle" role="radiogroup" aria-label="Floorplan Views">
+          <button type="button" class="fp-toggle-btn active" data-fp="plan" role="radio" aria-checked="true">Floor Plan</button>
+          <button type="button" class="fp-toggle-btn" data-fp="pano" role="radio" aria-checked="false">360° View</button>
+        </div>
+        <div class="fp-view active" data-fp-view="plan">
+          <div class="fp-svg-wrap" id="pmFloorplan"></div>
+        </div>
+        <div class="fp-view" data-fp-view="pano">
+          <div class="pano-wrap" id="pmPano" tabindex="0" role="region" aria-label="360 degree panoramic view. Drag to look around.">
+            <div class="pano-track" id="pmPanoTrack"></div>
+            <div class="pano-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>Drag to look around</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIP VIEWING MODAL ================= -->
+<div class="modal-overlay" id="vipModalOverlay" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
+  <div class="modal-box narrow">
+    <button type="button" class="modal-close" id="vipModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <form class="vip-form" id="vipForm">
+      <h3 id="vipModalTitle">Schedule a VIP Viewing</h3>
+      <p class="sub-copy">We'll send your request straight to the concierge on WhatsApp.</p>
+      <div class="vip-summary" id="vipPropertySummary">Villa: General Enquiry</div>
+
+      <div class="field">
+        <label for="vipName">Full name</label>
+        <input type="text" id="vipName" required placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="vipDate">Preferred date</label>
+          <input type="date" id="vipDate" required>
+        </div>
+        <div class="field">
+          <label for="vipTime">Preferred time</label>
+          <input type="time" id="vipTime" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="vipPhone">WhatsApp number</label>
+        <input type="tel" id="vipPhone" required placeholder="+971 ..." autocomplete="tel">
+      </div>
+      <div class="field">
+        <label id="tourTypeLabel">Tour type</label>
+        <div class="tour-pills" id="tourPills" role="radiogroup" aria-labelledby="tourTypeLabel">
+          <button type="button" class="tour-pill active" data-value="In-Person Escort" role="radio" aria-checked="true">In-Person Escort</button>
+          <button type="button" class="tour-pill" data-value="4K Live Virtual Tour" role="radio" aria-checked="false">4K Live Virtual Tour</button>
+        </div>
+      </div>
+      <button type="submit" class="liquid-btn solid submit-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Send via WhatsApp
+      </button>
+      <p class="form-note">Opens WhatsApp with your request pre-filled to our concierge line.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= SAVED ESTATES MODAL ================= -->
+<div class="modal-overlay" id="savedModalOverlay" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+  <div class="modal-box narrow">
+    <button type="button" class="modal-close" id="savedModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div style="padding:30px 30px 0;">
+      <h3 id="savedModalTitle" style="font-size:22px;">Saved Estates</h3>
+      <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Kept locally in this browser.</p>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </div>
+</div>
+
+<!-- ================= PUBLISH / MY LISTINGS MODAL ================= -->
+<div class="modal-overlay" id="publishModalOverlay" role="dialog" aria-modal="true" aria-labelledby="publishModalHeading">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="publishModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="publish-tabs" role="tablist" aria-label="Publishing Controls">
+      <button type="button" class="publish-tab active" data-ptab="new" role="tab" aria-selected="true" id="pubTabNew">Publish a Villa</button>
+      <button type="button" class="publish-tab" data-ptab="mine" role="tab" aria-selected="false" id="pubTabMine">My Listings</button>
+    </div>
+
+    <div class="publish-panel active" data-ppanel="new" role="tabpanel" aria-labelledby="pubTabNew">
+      <form class="publish-form" id="publishForm">
+        <h3 id="publishModalHeading">List your villa for sale</h3>
+        <p class="sub-copy">Free to publish. Your listing stays live for 5 days, then it expires unless boosted.</p>
+
+        <div class="field">
+          <label for="pubName">Villa name</label>
+          <input type="text" id="pubName" required placeholder="e.g. Villa Al Noor">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pubLocation">Location</label>
+            <input type="text" id="pubLocation" required placeholder="e.g. Palm Jumeirah">
+          </div>
+          <div class="field">
+            <label for="pubPrice">Price (AED)</label>
+            <input type="number" id="pubPrice" required min="0" step="1000" placeholder="e.g. 35000000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pubBeds">Bedrooms</label>
+            <input type="number" id="pubBeds" required min="1" max="20" placeholder="e.g. 6">
+          </div>
+          <div class="field">
+            <label for="pubBaths">Bathrooms</label>
+            <input type="number" id="pubBaths" min="1" max="20" placeholder="e.g. 7">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pubArea">Area (m²)</label>
+            <input type="number" id="pubArea" min="0" step="10" placeholder="e.g. 860">
+          </div>
+          <div class="field">
+            <label for="pubPool">Pool</label>
+            <select id="pubPool">
+              <option value="0">No pool</option>
+              <option value="1">Has a pool</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Photos <span style="color:var(--text-secondary); font-weight:400;">(optional, up to 6)</span></label>
+          <div class="photo-upload-row">
+            <label for="pubPhotos" class="photo-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16M14 14l1.6-1.6a2 2 0 012.8 0L20 14M4 6h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"/><circle cx="9" cy="9" r="1.5"/></svg>
+              Add Photos
+            </label>
+            <input type="file" id="pubPhotos" accept="image/*" multiple style="display:none;">
+            <span class="photo-upload-note">Stored locally. Large photos are auto-optimized.</span>
+          </div>
+          <div class="photo-thumb-row" id="pubPhotoThumbs"></div>
+        </div>
+        <div class="field">
+          <label for="pubDesc">Description</label>
+          <textarea id="pubDesc" placeholder="Tell buyers what makes this villa worth seeing..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pubOwnerName">Your name</label>
+            <input type="text" id="pubOwnerName" required placeholder="Owner name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="pubOwnerPhone">Phone number</label>
+            <input type="tel" id="pubOwnerPhone" required placeholder="+971 ..." autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pubOwnerEmail">Email (optional)</label>
+          <input type="email" id="pubOwnerEmail" placeholder="you@email.com" autocomplete="email">
+        </div>
+
+        <div class="publish-note">Free listings run for 5 days from publication. You can boost a listing at any time from "My Listings" to extend it and add a featured badge.</div>
+
+        <button type="submit" class="liquid-btn solid submit-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Publish — Free for 5 Days
+        </button>
+      </form>
+
+      <div class="form-success" id="publishSuccess" style="display:none;">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h4>Published.</h4>
+        <p>Your villa is now live in Community Listings, free for the next 5 days. Manage it any time from "My Listings."</p>
+      </div>
+    </div>
+
+    <div class="publish-panel" data-ppanel="mine" role="tabpanel" aria-labelledby="pubTabMine">
+      <h3 style="margin-bottom:16px;">My Listings</h3>
+      <div id="myListingsWrap" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COMMUNITY LISTING DETAIL / CONTACT / FEEDBACK MODAL ================= -->
+<div class="modal-overlay" id="communityModalOverlay" role="dialog" aria-modal="true" aria-labelledby="cmName">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="communityModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="pm-hero" id="cmHero" style="background:linear-gradient(160deg,#1c1e2a,#0d0f16);">
+      <div class="pm-hero-content">
+        <span class="community-badge" id="cmStatusBadge" style="position:static; display:inline-block; margin-bottom:8px;">Active</span>
+        <div class="loc" id="cmLoc">Location</div>
+        <h3 id="cmName">Villa Name</h3>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-tabs" role="tablist" aria-label="Community Listing Tabs">
+        <button type="button" class="pm-tab active" data-ctab="details" role="tab" aria-selected="true" id="cmTabDetails">Details</button>
+        <button type="button" class="pm-tab" data-ctab="contact" role="tab" aria-selected="false" id="cmTabContact">Contact Owner</button>
+        <button type="button" class="pm-tab" data-ctab="feedback" role="tab" aria-selected="false" id="cmTabFeedback">Feedback</button>
+      </div>
+
+      <div class="pm-panel active" data-cpanel="details" role="tabpanel" aria-labelledby="cmTabDetails">
+        <div class="pm-price-row">
+          <div class="pm-price" id="cmPrice">AED 0</div>
+        </div>
+        <div class="pm-facts" id="cmFacts"></div>
+        <p class="pm-desc" id="cmDesc"></p>
+        <p style="font-size:12px; color:var(--text-secondary); margin-top:16px;">Listed by <span id="cmOwnerName" style="color:var(--gold); font-weight:600;"></span></p>
+      </div>
+
+      <div class="pm-panel" data-cpanel="contact" role="tabpanel" aria-labelledby="cmTabContact">
+        <div class="contact-owner-row" style="padding:0 0 20px;">
+          <a class="liquid-btn solid sm" id="cmCallBtn" href="tel:"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15" aria-hidden="true"><path d="M22 16.92v2a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 3.18 2 2 0 014.1 1h2a2 2 0 012 1.72c.12.9.32 1.78.6 2.63a2 2 0 01-.45 2.11L7.1 8.6a16 16 0 006 6l1.14-1.15a2 2 0 012.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0122 16.92z"/></svg>Call Owner</a>
+          <a class="liquid-btn sm" id="cmEmailBtn" href="mailto:"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>Email Owner</a>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary); padding:0 0 14px;">Or send a direct message on the platform — saved privately in local session.</p>
+        <div class="msg-thread" id="cmMsgThread"></div>
+        <form id="cmMsgForm" style="display:flex; flex-direction:column; gap:12px; padding:0 0 10px;">
+          <div class="field">
+            <label for="cmMsgName">Your name</label>
+            <input type="text" id="cmMsgName" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="cmMsgText">Message</label>
+            <textarea id="cmMsgText" required placeholder="I'd like to arrange a private viewing..."></textarea>
+          </div>
+          <button type="submit" class="liquid-btn solid sm" style="align-self:flex-start;">Send Message</button>
+        </form>
+      </div>
+
+      <div class="pm-panel" data-cpanel="feedback" role="tabpanel" aria-labelledby="cmTabFeedback">
+        <form class="feedback-form" id="cmFeedbackForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="fbName">Your name</label>
+              <input type="text" id="fbName" required placeholder="Your name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label id="ratingStarsLabel">Rating</label>
+              <div class="star-picker" id="fbStars" role="group" aria-labelledby="ratingStarsLabel">
+                <button type="button" class="star-btn" data-star="1" aria-label="1 star"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></button>
+                <button type="button" class="star-btn" data-star="2" aria-label="2 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></button>
+                <button type="button" class="star-btn" data-star="3" aria-label="3 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></button>
+                <button type="button" class="star-btn" data-star="4" aria-label="4 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></button>
+                <button type="button" class="star-btn" data-star="5" aria-label="5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fbText">Feedback</label>
+            <textarea id="fbText" required placeholder="Share your experience with this listing or owner..."></textarea>
+          </div>
+          <button type="submit" class="liquid-btn solid sm" style="align-self:flex-start;">Send Feedback</button>
+        </form>
+        <div class="feedback-list" id="cmFeedbackList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOOST / SIMULATED PAYMENT MODAL ================= -->
+<div class="modal-overlay" id="boostModalOverlay" role="dialog" aria-modal="true" aria-labelledby="boostHeading">
+  <div class="modal-box narrow">
+    <button type="button" class="modal-close" id="boostModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <form id="boostForm" style="padding:34px 30px 30px; display:flex; flex-direction:column; gap:18px;">
+      <h3 id="boostHeading" style="font-size:22px;">Boost this listing</h3>
+      <p class="sub-copy" style="font-size:13.5px; color:var(--text-secondary); margin-top:-8px;">Extend how long <strong id="boostVillaName">your villa</strong> stays live.</p>
+
+      <div class="boost-options" id="boostOptions" role="radiogroup" aria-label="Boost Packages">
+        <button type="button" class="boost-option active" data-days="15" data-price="199" data-featured="0" role="radio" aria-checked="true">
+          <div style="text-align:left;"><div class="t">Extend 15 days</div><div class="d">Keep your listing live for 15 more days.</div></div>
+          <div class="p">AED 199</div>
+        </button>
+        <button type="button" class="boost-option" data-days="30" data-price="399" data-featured="0" role="radio" aria-checked="false">
+          <div style="text-align:left;"><div class="t">Extend 30 days</div><div class="d">Keep your listing live for 30 more days.</div></div>
+          <div class="p">AED 399</div>
+        </button>
+        <button type="button" class="boost-option" data-days="30" data-price="699" data-featured="1" role="radio" aria-checked="false">
+          <div style="text-align:left;"><div class="t">Featured, 30 days</div><div class="d">30 days live plus a gold "Featured" badge on your card.</div></div>
+          <div class="p">AED 699</div>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="cardName">Name on card</label>
+        <input type="text" id="cardName" required placeholder="Full name" autocomplete="cc-name">
+      </div>
+      <div class="field">
+        <label for="cardNumber">Card number</label>
+        <input type="text" id="cardNumber" required inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
+        <div class="card-brand-icons"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span></div>
+      </div>
+      <div class="card-field-row">
+        <div class="field">
+          <label for="cardExpiry">Expiry</label>
+          <input type="text" id="cardExpiry" required maxlength="5" placeholder="MM/YY" autocomplete="cc-exp">
+        </div>
+        <div class="field">
+          <label for="cardCvv">CVV</label>
+          <input type="text" id="cardCvv" required maxlength="4" placeholder="123" autocomplete="cc-csc">
+        </div>
+      </div>
+
+      <div class="publish-note">Demo Sandbox Mode: Instant test validation. No real card will be charged.</div>
+
+      <button type="submit" class="liquid-btn solid submit-btn" id="boostPayBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Pay <span id="boostPayAmount">AED 199</span> &amp; Boost
+      </button>
+    </form>
+    <div class="form-success" id="boostSuccess" style="display:none; padding-bottom:30px;">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h4>Boosted.</h4>
+      <p>Your listing has been extended and is live in Community Listings.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal-overlay" id="authModalOverlay" role="dialog" aria-modal="true" aria-labelledby="authModalHeading">
+  <div class="modal-box narrow">
+    <button type="button" class="modal-close" id="authModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="publish-tabs" style="padding:34px 30px 0;" role="tablist" aria-label="Account Access Tabs">
+      <button type="button" class="publish-tab active" data-atab="signin" role="tab" aria-selected="true" id="tabAuthSignIn">Sign In</button>
+      <button type="button" class="publish-tab" data-atab="signup" role="tab" aria-selected="false" id="tabAuthSignUp">Create Account</button>
+    </div>
+
+    <div class="publish-panel active" data-apanel="signin" style="padding:26px 30px 30px;" role="tabpanel" aria-labelledby="tabAuthSignIn">
+      <form class="publish-form" id="signInForm">
+        <h3 id="authModalHeading">Welcome back</h3>
+        <p class="sub-copy">Sign in to publish or manage your villa listings.</p>
+        <div class="field"><label for="siEmail">Email</label><input type="email" id="siEmail" required placeholder="you@email.com" autocomplete="email"></div>
+        <div class="field"><label for="siPassword">Password</label><input type="password" id="siPassword" required placeholder="••••••••" autocomplete="current-password"></div>
+        <div class="form-error" id="signInError" style="display:none; color:var(--danger); font-size:12.5px;"></div>
+        <button type="submit" class="liquid-btn solid submit-btn">Sign In</button>
+      </form>
+    </div>
+
+    <div class="publish-panel" data-apanel="signup" style="padding:26px 30px 30px;" role="tabpanel" aria-labelledby="tabAuthSignUp">
+      <form class="publish-form" id="signUpForm">
+        <h3>Create your account</h3>
+        <p class="sub-copy">Needed once, before you can publish a villa listing.</p>
+        <div class="field"><label for="suName">Your name</label><input type="text" id="suName" required placeholder="Full name" autocomplete="name"></div>
+        <div class="field"><label for="suEmail">Email</label><input type="email" id="suEmail" required placeholder="you@email.com" autocomplete="email"></div>
+        <div class="field"><label for="suPassword">Password</label><input type="password" id="suPassword" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password"></div>
+        <label style="display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:var(--text-secondary); cursor:pointer; line-height:1.5;">
+          <input type="checkbox" id="suShareLocation" style="margin-top:3px;">
+          Share approximate location (optional) to personalize nearby listings.
+        </label>
+        <div class="form-error" id="signUpError" style="display:none; color:var(--danger); font-size:12.5px;"></div>
+        <div class="publish-note">Secure client session stored in your browser sandbox.</div>
+        <button type="submit" class="liquid-btn solid submit-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ACCOUNT MODAL ================= -->
+<div class="modal-overlay" id="accountModalOverlay" role="dialog" aria-modal="true" aria-labelledby="acctHeading">
+  <div class="modal-box narrow">
+    <button type="button" class="modal-close" id="accountModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div style="padding:34px 30px 30px; display:flex; flex-direction:column; gap:16px;">
+      <h3 id="acctHeading" style="font-size:22px;">Account</h3>
+      <div>
+        <div style="font-size:15px; color:var(--ivory); font-weight:600;" id="acctName"></div>
+        <div style="font-size:12.5px; color:var(--text-secondary);" id="acctEmail"></div>
+      </div>
+      <button type="button" class="liquid-btn" id="acctMyListingsBtn" style="justify-content:center;">My Listings</button>
+      <button type="button" class="liquid-btn" id="acctAdminBtn" style="justify-content:center; display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/></svg>
+        Admin Panel
+      </button>
+      <button type="button" class="liquid-btn solid" id="acctSignOutBtn" style="justify-content:center;">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN MODAL ================= -->
+<div class="modal-overlay" id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminHeading">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="adminModalClose" aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div style="padding:34px 30px 30px;">
+      <h3 id="adminHeading" style="font-size:22px; margin-bottom:6px;">Admin — Community Listings</h3>
+      <p class="sub-copy" style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;">Moderate every listing published on this platform: feature, unfeature, or remove.</p>
+      <div id="adminListingsWrap" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div id="expiryToast" role="status" aria-live="polite" style="position:fixed; left:50%; bottom:24px; transform:translate(-50%, 140%); z-index:300; background:var(--obsidian); border:1px solid rgba(201,167,105,0.4); border-radius:14px; padding:14px 20px; font-size:13px; color:var(--ivory); box-shadow:0 20px 50px -12px rgba(0,0,0,0.7); transition:transform .4s cubic-bezier(.2,.8,.2,1); max-width:88vw; pointer-events:none;"></div>
+
+<script src="/src/app.js"></script>
+</body>
+</html>
