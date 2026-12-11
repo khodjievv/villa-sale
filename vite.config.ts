@@ -1,6 +1,12 @@
+import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
 export default defineConfig(() => {
   return {
-    base: '/villa-sale/', // <--- Add this exact line
+    // '/' on Vercel; GitHub Pages served it from /villa-sale/
+    base: process.env.VERCEL ? '/' : '/villa-sale/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
